@@ -36,3 +36,4 @@ go.work.sum
 
 # sqlc
 internal/database/sqlc
+data/irr.db
