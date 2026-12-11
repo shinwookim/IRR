@@ -10,6 +10,8 @@ import (
 	"strconv"
 	"strings"
 	"time"
+
+	"github.com/shinwookim/irr/internal/database/sqlc"
 )
 
 type FFmpegRecorder struct {
@@ -26,11 +28,11 @@ func NewFFmpegRecorder() *FFmpegRecorder {
 
 func (r *FFmpegRecorder) Record(
 	ctx context.Context,
-	stream Stream,
+	stream sqlc.Stream,
 	duration time.Duration,
 	dest string,
 ) error {
-	if strings.TrimSpace(stream.URL) == "" {
+	if strings.TrimSpace(stream.StreamUrl) == "" {
 		return fmt.Errorf("stream URL cannot be empty")
 	}
 	if duration <= 0 {
@@ -68,7 +70,7 @@ func (r *FFmpegRecorder) Record(
 		"-hide_banner",
 		"-nostdin",
 		"-y",
-		"-i", stream.URL,
+		"-i", stream.StreamUrl,
 		"-t", strconv.FormatFloat(duration.Seconds(), 'f', 3, 64),
 		"-vn",
 		"-c:a", "libmp3lame", "-q:a", "2",

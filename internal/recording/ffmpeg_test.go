@@ -10,6 +10,8 @@ import (
 	"strings"
 	"testing"
 	"time"
+
+	"github.com/shinwookim/irr/internal/database/sqlc"
 )
 
 func TestHelperProcess(t *testing.T) {
@@ -76,9 +78,9 @@ func TestFFmpegRecorder_RecordSuccess(t *testing.T) {
 
 	err := recorder.Record(
 		context.Background(),
-		Stream{
-			Name: "Test Radio",
-			URL:  "https://example.com/radio.mp3",
+		sqlc.Stream{
+			Name:      "Test Radio",
+			StreamUrl: "https://example.com/radio.mp3",
 		},
 		time.Minute,
 		dest,
@@ -99,31 +101,31 @@ func TestFFmpegRecorder_RecordSuccess(t *testing.T) {
 func TestFFmpegRecorder_RecordValidation(t *testing.T) {
 	tests := []struct {
 		name     string
-		stream   Stream
+		stream   sqlc.Stream
 		duration time.Duration
 		dest     string
 	}{
 		{
 			name:     "missing URL",
-			stream:   Stream{Name: "Test Radio"},
+			stream:   sqlc.Stream{Name: "Test Radio"},
 			duration: time.Minute,
 			dest:     "recording.mp3",
 		},
 		{
 			name:     "zero duration",
-			stream:   Stream{URL: "https://example.com/radio.mp3"},
+			stream:   sqlc.Stream{StreamUrl: "https://example.com/radio.mp3"},
 			duration: 0,
 			dest:     "recording.mp3",
 		},
 		{
 			name:     "negative duration",
-			stream:   Stream{URL: "https://example.com/radio.mp3"},
+			stream:   sqlc.Stream{StreamUrl: "https://example.com/radio.mp3"},
 			duration: -time.Minute,
 			dest:     "recording.mp3",
 		},
 		{
 			name:     "missing destination",
-			stream:   Stream{URL: "https://example.com/radio.mp3"},
+			stream:   sqlc.Stream{StreamUrl: "https://example.com/radio.mp3"},
 			duration: time.Minute,
 		},
 	}
@@ -152,9 +154,9 @@ func TestFFmpegRecorder_RecordFailure(t *testing.T) {
 
 	err := recorder.Record(
 		context.Background(),
-		Stream{
-			Name: "Test Radio",
-			URL:  "https://example.com/radio.mp3",
+		sqlc.Stream{
+			Name:      "Test Radio",
+			StreamUrl: "https://example.com/radio.mp3",
 		},
 		time.Minute,
 		dest,
@@ -179,9 +181,9 @@ func TestFFmpegRecorder_RecordEmptyOutput(t *testing.T) {
 
 	err := recorder.Record(
 		context.Background(),
-		Stream{
-			Name: "Test Radio",
-			URL:  "https://example.com/radio.mp3",
+		sqlc.Stream{
+			Name:      "Test Radio",
+			StreamUrl: "https://example.com/radio.mp3",
 		},
 		time.Minute,
 		dest,
@@ -204,9 +206,9 @@ func TestFFmpegRecorder_RecordCanceled(t *testing.T) {
 
 	err := recorder.Record(
 		ctx,
-		Stream{
-			Name: "Test Radio",
-			URL:  "https://example.com/radio.mp3",
+		sqlc.Stream{
+			Name:      "Test Radio",
+			StreamUrl: "https://example.com/radio.mp3",
 		},
 		time.Minute,
 		dest,

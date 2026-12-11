@@ -97,6 +97,10 @@ func TestListStreams(t *testing.T) {
 }
 
 func TestGetStream(t *testing.T) {
+	tm, err := time.Parse(time.RFC3339, "2026-12-10T16:51:20.311Z")
+	if err != nil {
+		t.Fatalf("%v", err)
+	}
 	tests := []struct {
 		name       string
 		ID         int64
@@ -107,7 +111,7 @@ func TestGetStream(t *testing.T) {
 		{
 			ID:         3,
 			name:       "Existing stream",
-			stream:     sqlc.Stream{ID: 3, Name: "string", StreamUrl: "http://sds.com", SourceType: "auto", CreatedAt: "2026-12-10T16:51:20.311Z", UpdatedAt: "2026-12-10T16:51:20.311Z"},
+			stream:     sqlc.Stream{ID: 3, Name: "string", StreamUrl: "http://sds.com", SourceType: "auto", CreatedAt: tm, UpdatedAt: tm},
 			wantStatus: http.StatusOK,
 		},
 		{

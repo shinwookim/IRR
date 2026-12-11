@@ -13,3 +13,5 @@ type Repository interface {
 	Update(ctx context.Context, id int64, in Input) (sqlc.Stream, error)
 	Delete(ctx context.Context, id int64) error
 }
+
+type StreamRepository struct{ queries *sqlc.Queries }
