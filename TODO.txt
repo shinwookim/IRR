@@ -1,0 +1,46 @@
+Next milestone: Phase 2 — Recording engine
+I'd implement the next milestone in this order:
+1. FFmpeg process wrapper with context cancellation.
+2. Audio stream probing and codec detection.
+3. Configurable encoding profiles.
+4. Recording worker lifecycle.
+5. Temporary files and atomic finalization.
+6. Recording metadata in SQLite.
+7. Manual recording API endpoints.
+My recommendation: Make Phase 2 independently testable before introducing scheduling. We should be able to start a recording, let it run for 60 seconds, stop it, and verify the resulting audio file before building the scheduler on top of it.
+Phase 2 — Recording engine
+Milestone 2
+- Implement FFmpeg wrapper.
+- Implement recording worker.
+- Add configurable encoding profiles.
+- Implement start/stop operations.
+- Track process output and errors.
+- Implement temporary-file finalization.
+Deliverable: Manually record a radio stream and play it back.
+3. Phase 3 — Scheduling
+   Milestone 3
+   - Implement one-time schedules.
+   - Implement daily and weekly recurrence.
+   - Generate recording occurrences.
+   - Implement timezone handling.
+   - Add start/end padding.
+   - Prevent duplicate jobs.
+   Deliverable: Schedule a radio program and have it automatically recorded.
+4. Phase 4 — Reliability
+   Milestone 4
+   - Implement retry policies.
+   - Recover after application restarts.
+   - Detect orphaned FFmpeg processes.
+   - Handle interrupted recordings.
+   - Add structured logging and recording events.
+   Deliverable: A recorder that can survive network interruptions and application restarts.
+5. Phase 5 — Web interface
+   Milestone 5
+   - Dashboard.
+   - Station management.
+   - Schedule editor.
+   - Calendar.
+   - Recording library.
+   - Audio playback and seeking.
+   - SSE updates.
+   Deliverable: Fully usable web application

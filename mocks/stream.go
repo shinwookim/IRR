@@ -45,4 +45,4 @@ func (m *MockStreamRepository) Delete(ctx context.Context, id int64) error {
 	return m.DeleteFunc(ctx, id)
 }
 
-var _ stream.StreamRepository = (*MockStreamRepository)(nil)
+var _ stream.Repository = (*MockStreamRepository)(nil)

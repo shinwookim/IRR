@@ -13,12 +13,12 @@ import (
 )
 
 type Server struct {
-	streams           stream.StreamRepository
+	streams           stream.Repository
 	logger            *slog.Logger
 	streamTestTimeout time.Duration
 }
 
-func New(streams stream.StreamRepository, logger *slog.Logger, streamTestTimeout time.Duration) *Server {
+func New(streams stream.Repository, logger *slog.Logger, streamTestTimeout time.Duration) *Server {
 	return &Server{
 		streams:           streams,
 		logger:            logger,

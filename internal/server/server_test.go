@@ -17,7 +17,7 @@ import (
 	"github.com/shinwookim/irr/mocks"
 )
 
-func newTestServer(t *testing.T, repo stream.StreamRepository) humatest.TestAPI {
+func newTestServer(t *testing.T, repo stream.Repository) humatest.TestAPI {
 	t.Helper()
 
 	server := New(repo, slog.New(slog.NewTextHandler(io.Discard, nil)), 12*time.Second)
