@@ -19,7 +19,7 @@ func Load() (Config, error) {
 		return Config{}, err
 	}
 	return Config{
-		Addr:         env("IRR_ADDR", ":8157"),
+		Addr:         env("IRR_ADDR", "localhost:8157"),
 		DatabasePath: env("IRR_DB_PATH", "./data/irr.db"),
 		LogLevel:     logLevel,
 	}, nil
