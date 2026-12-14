@@ -11,7 +11,10 @@ import (
 	"time"
 
 	"github.com/shinwookim/irr/internal/config"
+	"github.com/shinwookim/irr/internal/database"
+	"github.com/shinwookim/irr/internal/database/sqlc"
 	"github.com/shinwookim/irr/internal/server"
+	"github.com/shinwookim/irr/internal/stream"
 )
 
 func main() {
@@ -31,7 +34,20 @@ func run() error {
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 
-	api := server.New(logger)
+	db, err := database.Open(ctx, cfg.DatabasePath)
+	if err != nil {
+		return err
+	}
+	defer func() {
+		_ = db.Close()
+	}()
+	queries := sqlc.New(db)
+
+	streamRepository := stream.NewSQLiteRepository(queries)
+	streamService := stream.NewService(streamRepository, logger)
+	streamHandler := stream.NewHandler(streamService)
+
+	api := server.New(streamHandler, logger)
 	httpServer := &http.Server{
 		Addr:              cfg.Addr,
 		Handler:           api.Handler(),

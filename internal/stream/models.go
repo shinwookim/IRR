@@ -18,4 +18,10 @@ type StreamInputParams struct {
 	StreamUrl string `json:"stream_url"`
 }
 
+type UpdateStreamInputParams struct {
+	Name      *string `json:"name,omitempty"`
+	StreamUrl *string `json:"stream_url,omitempty"`
+}
+
 var ErrNotFound = errors.New("stream not found")
+var ErrInvalidInput = errors.New("invalid input")

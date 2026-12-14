@@ -8,16 +8,19 @@ import (
 
 	"github.com/danielgtaylor/huma/v2"
 	"github.com/danielgtaylor/huma/v2/adapters/humago"
+	"github.com/shinwookim/irr/internal/stream"
 	"github.com/shinwookim/irr/internal/version"
 )
 
 type Server struct {
-	logger *slog.Logger
+	streamHandler *stream.Handler
+	logger        *slog.Logger
 }
 
-func New(logger *slog.Logger) *Server {
+func New(streamHandler *stream.Handler, logger *slog.Logger) *Server {
 	return &Server{
-		logger: logger,
+		streamHandler: streamHandler,
+		logger:        logger,
 	}
 }
 
@@ -36,6 +39,10 @@ func (s *Server) registerRoutes(api huma.API) {
 		resp.Body.Status = "ok"
 		return resp, nil
 	})
+
+	group := huma.NewGroup(api, "/api/v1")
+	s.streamHandler.RegisterRoutes(group)
+
 }
 
 func requestLogger(logger *slog.Logger, next http.Handler) http.Handler {
