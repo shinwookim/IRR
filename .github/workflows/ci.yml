@@ -32,6 +32,15 @@ jobs:
           go-version-file: go.mod
           cache: true
 
+      - uses: sqlc-dev/setup-sqlc@v5
+        with:
+          sqlc-version: "1.31.0"
+
+      - name: Verify sqlc generation
+        run: |
+          sqlc generate
+          git diff --exit-code
+
       - name: Run golangci-lint
         uses: reviewdog/action-golangci-lint@v2
         with:
@@ -57,6 +66,15 @@ jobs:
         with:
           go-version-file: go.mod
           cache: true
+
+      - uses: sqlc-dev/setup-sqlc@v5
+        with:
+          sqlc-version: "1.31.0"
+
+      - name: Verify sqlc generation
+        run: |
+          sqlc generate
+          git diff --exit-code
 
       - name: Run tests with coverage
         run: go test -race -covermode=atomic -coverprofile=coverage.out ./...
