@@ -83,7 +83,7 @@ func (h *Handler) RegisterRoutes(api huma.API) {
 }
 
 func (h *Handler) list(ctx context.Context, input *struct{}) (*ListResponse, error) {
-	items, err := h.service.List(ctx)
+	items, err := h.service.list(ctx)
 	if err != nil {
 		return nil, h.serviceError(err)
 	}
@@ -92,7 +92,7 @@ func (h *Handler) list(ctx context.Context, input *struct{}) (*ListResponse, err
 	return resp, nil
 }
 func (h *Handler) get(ctx context.Context, input *IDInput) (*StreamResponse, error) {
-	item, err := h.service.Get(ctx, input.ID)
+	item, err := h.service.get(ctx, input.ID)
 	if err != nil {
 		return nil, h.serviceError(err)
 	}
@@ -101,7 +101,7 @@ func (h *Handler) get(ctx context.Context, input *IDInput) (*StreamResponse, err
 	return resp, nil
 }
 func (h *Handler) create(ctx context.Context, input *CreateInput) (*StreamResponse, error) {
-	item, err := h.service.Create(ctx, input.Body)
+	item, err := h.service.create(ctx, input.Body)
 	if err != nil {
 		return nil, h.serviceError(err)
 	}
@@ -111,7 +111,7 @@ func (h *Handler) create(ctx context.Context, input *CreateInput) (*StreamRespon
 }
 func (h *Handler) update(ctx context.Context, input *UpdateInput) (*StreamResponse, error) {
 
-	item, err := h.service.Update(ctx, input.ID, input.Body)
+	item, err := h.service.update(ctx, input.ID, input.Body)
 	if err != nil {
 		return nil, h.serviceError(err)
 	}
@@ -120,7 +120,7 @@ func (h *Handler) update(ctx context.Context, input *UpdateInput) (*StreamRespon
 	return resp, nil
 }
 func (h *Handler) delete(ctx context.Context, input *IDInput) (*DeleteStatus, error) {
-	err := h.service.Delete(ctx, input.ID)
+	err := h.service.delete(ctx, input.ID)
 	if err != nil {
 		return nil, h.serviceError(err)
 	}
