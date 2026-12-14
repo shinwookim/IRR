@@ -49,7 +49,7 @@ func (h *Handler) RegisterRoutes(api huma.API) {
 		Tags:        []string{"Streams"},
 	}, h.list)
 	huma.Register(api, huma.Operation{
-		OperationID: "get-stream",
+		OperationID: "getStream",
 		Method:      http.MethodGet,
 		Path:        "/streams/{id}",
 		Summary:     "Get a stream",
@@ -57,7 +57,7 @@ func (h *Handler) RegisterRoutes(api huma.API) {
 	}, h.get)
 
 	huma.Register(api, huma.Operation{
-		OperationID:   "create-stream",
+		OperationID:   "createStream",
 		Method:        http.MethodPost,
 		Path:          "/streams",
 		Summary:       "Create a stream",
@@ -66,7 +66,7 @@ func (h *Handler) RegisterRoutes(api huma.API) {
 	}, h.create)
 
 	huma.Register(api, huma.Operation{
-		OperationID: "update-stream",
+		OperationID: "updateStream",
 		Method:      http.MethodPatch,
 		Path:        "/streams/{id}",
 		Summary:     "Update a stream",
@@ -74,7 +74,7 @@ func (h *Handler) RegisterRoutes(api huma.API) {
 	}, h.update)
 
 	huma.Register(api, huma.Operation{
-		OperationID: "delete-stream",
+		OperationID: "deleteStream",
 		Method:      http.MethodDelete,
 		Path:        "/streams/{id}",
 		Summary:     "Delete a stream",
@@ -110,7 +110,6 @@ func (h *Handler) create(ctx context.Context, input *CreateInput) (*StreamRespon
 	return resp, nil
 }
 func (h *Handler) update(ctx context.Context, input *UpdateInput) (*StreamResponse, error) {
-
 	item, err := h.service.update(ctx, input.ID, input.Body)
 	if err != nil {
 		return nil, h.serviceError(err)

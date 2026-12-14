@@ -43,14 +43,14 @@ func (s *Service) create(ctx context.Context, in StreamInputParams) (Stream, err
 }
 func (s *Service) update(ctx context.Context, id int64, in UpdateStreamInputParams) (Stream, error) {
 	stream, err := s.repository.get(ctx, id)
-	input := StreamInputParams{
-		Name:      stream.Name,
-		StreamUrl: stream.StreamUrl,
-	}
-
 	if err != nil {
 		s.logger.Error("update stream:", slog.Int64("id", id), slog.Any("error", err))
 		return Stream{}, err
+	}
+
+	input := StreamInputParams{
+		Name:      stream.Name,
+		StreamUrl: stream.StreamUrl,
 	}
 
 	if in.Name != nil {
