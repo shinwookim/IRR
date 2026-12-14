@@ -15,7 +15,7 @@ func NewSQLiteRepository(queries *sqlc.Queries) *SQLiteRepository {
 	return &SQLiteRepository{queries: queries}
 }
 
-func (r *SQLiteRepository) List(ctx context.Context) ([]Stream, error) {
+func (r *SQLiteRepository) list(ctx context.Context) ([]Stream, error) {
 	rows, err := r.queries.ListStreams(ctx)
 	streams := make([]Stream, 0, len(rows))
 	if err != nil {
@@ -28,7 +28,7 @@ func (r *SQLiteRepository) List(ctx context.Context) ([]Stream, error) {
 	return streams, nil
 }
 
-func (r *SQLiteRepository) Get(ctx context.Context, id int64) (Stream, error) {
+func (r *SQLiteRepository) get(ctx context.Context, id int64) (Stream, error) {
 	item, err := r.queries.GetStream(ctx, id)
 	if err != nil {
 		if errors.Is(err, sql.ErrNoRows) {
@@ -38,7 +38,7 @@ func (r *SQLiteRepository) Get(ctx context.Context, id int64) (Stream, error) {
 	}
 	return toModel(item), nil
 }
-func (r *SQLiteRepository) Create(ctx context.Context, in StreamInputParams) (Stream, error) {
+func (r *SQLiteRepository) create(ctx context.Context, in StreamInputParams) (Stream, error) {
 	item, err := r.queries.CreateStream(ctx, sqlc.CreateStreamParams{
 		Name:      strings.TrimSpace(in.Name),
 		StreamUrl: strings.TrimSpace(in.StreamUrl),
@@ -48,7 +48,7 @@ func (r *SQLiteRepository) Create(ctx context.Context, in StreamInputParams) (St
 	}
 	return toModel(item), nil
 }
-func (r *SQLiteRepository) Update(ctx context.Context, id int64, in StreamInputParams) (Stream, error) {
+func (r *SQLiteRepository) update(ctx context.Context, id int64, in StreamInputParams) (Stream, error) {
 	item, err := r.queries.UpdateStream(ctx, sqlc.UpdateStreamParams{
 		ID:        id,
 		Name:      strings.TrimSpace(in.Name),
@@ -62,7 +62,7 @@ func (r *SQLiteRepository) Update(ctx context.Context, id int64, in StreamInputP
 	}
 	return toModel(item), nil
 }
-func (r *SQLiteRepository) Delete(ctx context.Context, id int64) error {
+func (r *SQLiteRepository) delete(ctx context.Context, id int64) error {
 	rows, err := r.queries.DeleteStream(ctx, id)
 	if err != nil {
 		return err

@@ -3,9 +3,9 @@ package stream
 import "context"
 
 type Repository interface {
-	List(ctx context.Context) ([]Stream, error)
-	Get(ctx context.Context, id int64) (Stream, error)
-	Create(ctx context.Context, input StreamInputParams) (Stream, error)
-	Update(ctx context.Context, id int64, input StreamInputParams) (Stream, error)
-	Delete(ctx context.Context, id int64) error
+	list(ctx context.Context) ([]Stream, error)
+	get(ctx context.Context, id int64) (Stream, error)
+	create(ctx context.Context, input StreamInputParams) (Stream, error)
+	update(ctx context.Context, id int64, input StreamInputParams) (Stream, error)
+	delete(ctx context.Context, id int64) error
 }

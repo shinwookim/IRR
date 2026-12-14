@@ -17,14 +17,14 @@ func NewService(repository Repository, logger *slog.Logger) *Service {
 }
 
 func (s *Service) List(ctx context.Context) ([]Stream, error) {
-	streams, err := s.repository.List(ctx)
+	streams, err := s.repository.list(ctx)
 	if err != nil {
 		s.logger.Error("list streams:", slog.Any("error", err))
 	}
 	return streams, err
 }
 func (s *Service) Get(ctx context.Context, id int64) (Stream, error) {
-	stream, err := s.repository.Get(ctx, id)
+	stream, err := s.repository.get(ctx, id)
 	if err != nil {
 		s.logger.Error("get stream:", slog.Int64("id", id), slog.Any("error", err))
 	}
@@ -35,14 +35,14 @@ func (s *Service) Create(ctx context.Context, in StreamInputParams) (Stream, err
 		s.logger.Info("create stream(invalid URL):", slog.Any("error", err))
 		return Stream{}, ErrInvalidInput
 	}
-	stream, err := s.repository.Create(ctx, in)
+	stream, err := s.repository.create(ctx, in)
 	if err != nil {
 		s.logger.Error("create streams:", slog.Any("error", err))
 	}
 	return stream, err
 }
 func (s *Service) Update(ctx context.Context, id int64, in UpdateStreamInputParams) (Stream, error) {
-	stream, err := s.repository.Get(ctx, id)
+	stream, err := s.repository.get(ctx, id)
 	input := StreamInputParams{
 		Name:      stream.Name,
 		StreamUrl: stream.StreamUrl,
@@ -65,7 +65,7 @@ func (s *Service) Update(ctx context.Context, id int64, in UpdateStreamInputPara
 		input.StreamUrl = *in.StreamUrl
 	}
 
-	stream, err = s.repository.Update(ctx, id, input)
+	stream, err = s.repository.update(ctx, id, input)
 	if err != nil {
 		s.logger.Error("update stream:", slog.Int64("id", id), slog.Any("error", err))
 	}
@@ -74,7 +74,7 @@ func (s *Service) Update(ctx context.Context, id int64, in UpdateStreamInputPara
 }
 
 func (s *Service) Delete(ctx context.Context, id int64) error {
-	err := s.repository.Delete(ctx, id)
+	err := s.repository.delete(ctx, id)
 	if err != nil {
 		s.logger.Error("delete streams:", slog.Any("error", err))
 	}
