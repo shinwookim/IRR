@@ -2,7 +2,9 @@ version: "2"
 sql:
   - engine: sqlite
     schema: internal/database/migrations
-    queries: internal/database/queries
+    queries:
+      - internal/database/queries/streams
+      - internal/database/queries/schedules
     gen:
       go:
         package: sqlc
