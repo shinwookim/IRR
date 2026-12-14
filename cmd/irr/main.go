@@ -13,6 +13,7 @@ import (
 	"github.com/shinwookim/irr/internal/config"
 	"github.com/shinwookim/irr/internal/database"
 	"github.com/shinwookim/irr/internal/database/sqlc"
+	"github.com/shinwookim/irr/internal/schedule"
 	"github.com/shinwookim/irr/internal/server"
 	"github.com/shinwookim/irr/internal/stream"
 )
@@ -47,7 +48,13 @@ func run() error {
 	streamService := stream.NewService(streamRepository, logger)
 	streamHandler := stream.NewHandler(streamService)
 
-	api := server.New(streamHandler, logger)
+	scheduleRepository := schedule.NewSQLiteRepository(queries)
+	scheduleService := schedule.NewService(scheduleRepository, logger)
+	scheduleHandler := schedule.NewHandler(scheduleService)
+
+	api := server.New(server.APIHandlers{
+		StreamHandler:   streamHandler,
+		ScheduleHandler: scheduleHandler}, logger)
 	httpServer := &http.Server{
 		Addr:              cfg.Addr,
 		Handler:           api.Handler(),
