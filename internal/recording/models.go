@@ -9,7 +9,7 @@ type RecordingState string
 
 const (
 	StatusScheduled RecordingState = "scheduled"
-	StatusStarted   RecordingState = "started"
+	StatusStarting  RecordingState = "starting"
 	StatusRecording RecordingState = "recording"
 	StatusFailed    RecordingState = "failed"
 	StatusCompleted RecordingState = "completed"
@@ -44,3 +44,4 @@ type RecordingInputParams struct {
 
 var ErrNotFound = errors.New("recording not found")
 var ErrInvalidInput = errors.New("invalid input")
+var ErrRecordingAlreadyClaimed = errors.New("recording already claimed")

@@ -65,6 +65,7 @@ func (r *SQLiteRepository) get(ctx context.Context, id int64) (Recording, error)
 	}
 	return toModel(item), nil
 }
+
 func (r *SQLiteRepository) getByScheduleAndStart(ctx context.Context, scheduleID int64, scheduledStart time.Time) (Recording, error) {
 	item, err := r.queries.GetRecordingByScheduleAndStart(ctx, sqlc.GetRecordingByScheduleAndStartParams{
 		ScheduleID:     scheduleID,
@@ -77,6 +78,18 @@ func (r *SQLiteRepository) getByScheduleAndStart(ctx context.Context, scheduleID
 		return Recording{}, err
 	}
 	return toModel(item), nil
+}
+
+func (r *SQLiteRepository) getDueRecordingsIDs(ctx context.Context, now time.Time, limit int64) ([]int64, error) {
+	rows, err := r.queries.GetDueRecordings(ctx, sqlc.GetDueRecordingsParams{
+		Now:   now,
+		Limit: limit,
+	})
+	if err != nil {
+		return nil, err
+	}
+
+	return rows, nil
 }
 
 func (r *SQLiteRepository) create(ctx context.Context, in RecordingInputParams) (Recording, error) {
@@ -105,6 +118,58 @@ func (r *SQLiteRepository) delete(ctx context.Context, id int64) error {
 	return nil
 }
 
+func (r *SQLiteRepository) claimRecording(ctx context.Context, id int64) error {
+	rows, err := r.queries.ClaimRecording(ctx, id)
+	if err != nil {
+		if errors.Is(err, sql.ErrNoRows) {
+			return ErrNotFound
+		}
+		return err
+	}
+	if rows == 0 {
+		return ErrRecordingAlreadyClaimed
+	}
+	return nil
+}
+
+func (r *SQLiteRepository) updateStatus(ctx context.Context, id int64, input updateInput) error {
+	switch input.SetRecordingState {
+	case StatusRecording:
+		if err := r.queries.StartRecording(ctx, sqlc.StartRecordingParams{
+			ID:          id,
+			ActualStart: &input.Time,
+			FilePath:    &input.FilePath,
+		}); err != nil {
+			if errors.Is(err, sql.ErrNoRows) {
+				return ErrNotFound
+			}
+			return err
+		}
+	case StatusCompleted:
+		if err := r.queries.CompleteRecording(ctx, sqlc.CompleteRecordingParams{
+			ID:        id,
+			ActualEnd: &input.Time,
+			FileSize:  &input.FileSize,
+		}); err != nil {
+			if errors.Is(err, sql.ErrNoRows) {
+				return ErrNotFound
+			}
+			return err
+		}
+	case StatusFailed:
+		if err := r.queries.FailRecording(ctx, sqlc.FailRecordingParams{
+			ID:    id,
+			Error: &input.Error,
+		}); err != nil {
+			if errors.Is(err, sql.ErrNoRows) {
+				return ErrNotFound
+			}
+			return err
+		}
+	}
+	return nil
+}
+
 func toModel(r sqlc.Recording) Recording {
 	return Recording{
 		ID:             r.ID,
@@ -127,7 +192,7 @@ func toModel(r sqlc.Recording) Recording {
 func parseStatus(s string) RecordingState {
 	status := RecordingState(s)
 	switch status {
-	case StatusScheduled, StatusStarted, StatusRecording, StatusFailed, StatusCompleted:
+	case StatusScheduled, StatusStarting, StatusRecording, StatusFailed, StatusCompleted:
 		return status
 	default:
 		return StatusFailed
