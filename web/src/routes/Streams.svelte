@@ -2,10 +2,16 @@
     import { listStreams, type Stream } from "#lib/api/streams.ts";
     import { Plus } from "@lucide/svelte";
     import { onMount } from "svelte";
+    import NewStreamModal from "../components/NewStreamModal.svelte";
 
     let streams = $state<Stream[]>([]);
     let loading = $state(true);
     let error = $state<string | null>(null);
+    let showCreateModal = $state(false);
+    async function handleStationCreated() {
+        showCreateModal = false;
+        streams = await listStreams();
+    }
 
     onMount(async () => {
         try {
@@ -20,10 +26,17 @@
 
 <section class="space-y-4 mt-5">
     <button
+        onclick={() => (showCreateModal = true)}
         class="group flex h-11 items-center gap-3 px-3 mx-auto border border-zinc-500 bg-stone-700 hover:bg-stone-600 text-sm font-semibold"
     >
         <Plus size={18} /> Add New Stream
     </button>
+
+    <NewStreamModal
+        open={showCreateModal}
+        onClose={() => (showCreateModal = false)}
+        onCreated={handleStationCreated}
+    />
 
     {#if loading}
         <p>Loading streams...</p>

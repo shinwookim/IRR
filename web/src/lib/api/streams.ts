@@ -13,3 +13,15 @@ export async function listStreams(): Promise<Stream[]> {
 
   return data?.streams ?? [];
 }
+
+export async function createStream(input: StreamInputParams) {
+  const { data, error } = await api.POST("/api/v1/streams", {
+    body: input,
+  });
+
+  if (error) {
+    throw new Error(`Failed to create stream: ${error}`)
+  }
+
+  return data
+}
