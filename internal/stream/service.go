@@ -15,6 +15,14 @@ type Service struct {
 func NewService(repository Repository, logger *slog.Logger) *Service {
 	return &Service{repository: repository, logger: logger}
 }
+func (s *Service) GetStreamURL(ctx context.Context, streamID int64) (string, error) {
+	stream, err := s.get(ctx, streamID)
+	if err != nil {
+		s.logger.Error("get stream URL:", slog.Int64("id", streamID), slog.Any("error", err))
+		return "", err
+	}
+	return stream.StreamUrl, nil
+}
 
 func (s *Service) list(ctx context.Context) ([]Stream, error) {
 	streams, err := s.repository.list(ctx)
