@@ -23,3 +23,5 @@ CREATE TABLE IF NOT EXISTS Recordings(
   created_at        TIMESTAMP       NOT NULL DEFAULT current_timestamp,
   updated_at        TIMESTAMP       NOT NULL DEFAULT current_timestamp
 );
+
+CREATE UNIQUE INDEX idx_recordings_schedule_start ON recordings(schedule_id, sch_start);

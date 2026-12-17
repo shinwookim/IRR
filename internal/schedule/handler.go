@@ -90,7 +90,7 @@ func (h *Handler) list(ctx context.Context, input *ListStreamsInput) (*ListRespo
 	var items []Schedule
 	var err error
 	if input.Enabled {
-		items, err = h.service.listEnabled(ctx)
+		items, err = h.service.ListEnabled(ctx)
 	} else {
 		items, err = h.service.list(ctx)
 	}

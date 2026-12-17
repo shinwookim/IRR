@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"errors"
 	"strings"
+	"time"
 
 	"github.com/shinwookim/irr/internal/database/sqlc"
 )
@@ -56,6 +57,19 @@ func (r *SQLiteRepository) listByStatus(ctx context.Context, status RecordingSta
 
 func (r *SQLiteRepository) get(ctx context.Context, id int64) (Recording, error) {
 	item, err := r.queries.GetRecording(ctx, id)
+	if err != nil {
+		if errors.Is(err, sql.ErrNoRows) {
+			return Recording{}, ErrNotFound
+		}
+		return Recording{}, err
+	}
+	return toModel(item), nil
+}
+func (r *SQLiteRepository) getByScheduleAndStart(ctx context.Context, scheduleID int64, scheduledStart time.Time) (Recording, error) {
+	item, err := r.queries.GetRecordingByScheduleAndStart(ctx, sqlc.GetRecordingByScheduleAndStartParams{
+		ScheduleID:     scheduleID,
+		ScheduledStart: scheduledStart,
+	})
 	if err != nil {
 		if errors.Is(err, sql.ErrNoRows) {
 			return Recording{}, ErrNotFound

@@ -26,7 +26,7 @@ func (s *Service) list(ctx context.Context) ([]Schedule, error) {
 	return schedules, err
 }
 
-func (s *Service) listEnabled(ctx context.Context) ([]Schedule, error) {
+func (s *Service) ListEnabled(ctx context.Context) ([]Schedule, error) {
 	schedules, err := s.repository.listEnabled(ctx)
 	if err != nil {
 		s.logger.Error("list schedules:", slog.Any("error", err))

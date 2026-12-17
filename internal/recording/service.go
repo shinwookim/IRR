@@ -2,8 +2,10 @@ package recording
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"log/slog"
+	"time"
 )
 
 type StreamProvider interface {
@@ -27,4 +29,11 @@ func (s *Service) ScheduleRecording(ctx context.Context, input RecordingInputPar
 		return Recording{}, fmt.Errorf("create recording: %w", err)
 	}
 	return item, nil
+}
+
+func (s *Service) RecordingExists(ctx context.Context, scheduleID int64, scheduleStart time.Time) bool {
+	if _, err := s.repository.getByScheduleAndStart(ctx, scheduleID, scheduleStart); err != nil && errors.Is(ErrNotFound, err) {
+		return false
+	}
+	return true
 }
