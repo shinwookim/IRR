@@ -16,7 +16,7 @@
 
     const navigation = [
         { name: "Dashboard", icon: LayoutDashboard },
-        { name: "Stations", icon: Radio },
+        { name: "Streams", icon: Radio },
         { name: "Schedules", icon: CalendarDays },
         { name: "Recordings", icon: Library },
     ];

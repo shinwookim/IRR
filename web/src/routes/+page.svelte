@@ -1,6 +1,7 @@
 <script lang="ts">
     import { getContext } from "svelte";
     import { Menu } from "@lucide/svelte";
+    import Streams from "./Streams.svelte";
     const activePage = getContext<{ value: string }>("activePage");
 </script>
 
@@ -15,4 +16,8 @@
             <h1 class="font-semibold text-lg">{activePage.value}</h1>
         </div>
     </header>
+
+    {#if activePage.value === "Streams"}
+        <Streams />
+    {/if}
 </main>
