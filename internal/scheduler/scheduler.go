@@ -54,5 +54,9 @@ func (s *Scheduler) reconcile(ctx context.Context) error {
 		s.logger.Error("error during materialization: ", slog.Any("error", err))
 		return err
 	}
+	if err := s.dispatch(ctx, time.Now()); err != nil {
+		s.logger.Error("error during dispatch: ", slog.Any("error", err))
+		return err
+	}
 	return nil
 }
