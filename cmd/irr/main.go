@@ -13,8 +13,10 @@ import (
 	"github.com/shinwookim/irr/internal/config"
 	"github.com/shinwookim/irr/internal/database"
 	"github.com/shinwookim/irr/internal/database/sqlc"
+	"github.com/shinwookim/irr/internal/recording"
 	"github.com/shinwookim/irr/internal/schedule"
 	"github.com/shinwookim/irr/internal/server"
+	localstorage "github.com/shinwookim/irr/internal/storage/local"
 	"github.com/shinwookim/irr/internal/stream"
 )
 
@@ -52,9 +54,20 @@ func run() error {
 	scheduleService := schedule.NewService(scheduleRepository, logger)
 	scheduleHandler := schedule.NewHandler(scheduleService)
 
+	storage, err := localstorage.New(cfg.StoragePath)
+	if err != nil {
+		return err
+	}
+
+	recordingRepository := recording.NewSQLiteRepository(queries)
+	ffmpegRecorder := recording.NewFFMpegRecorder()
+	recordingService := recording.NewService(recordingRepository, streamService, ffmpegRecorder, storage, logger)
+	recordingHandler := recording.NewHandler(recordingService)
 	api := server.New(server.APIHandlers{
-		StreamHandler:   streamHandler,
-		ScheduleHandler: scheduleHandler}, logger)
+		StreamHandler:    streamHandler,
+		ScheduleHandler:  scheduleHandler,
+		RecordingHandler: recordingHandler,
+	}, logger)
 	httpServer := &http.Server{
 		Addr:              cfg.Addr,
 		Handler:           api.Handler(),

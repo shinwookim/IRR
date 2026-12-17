@@ -8,14 +8,16 @@ import (
 
 	"github.com/danielgtaylor/huma/v2"
 	"github.com/danielgtaylor/huma/v2/adapters/humago"
+	"github.com/shinwookim/irr/internal/recording"
 	"github.com/shinwookim/irr/internal/schedule"
 	"github.com/shinwookim/irr/internal/stream"
 	"github.com/shinwookim/irr/internal/version"
 )
 
 type APIHandlers struct {
-	StreamHandler   *stream.Handler
-	ScheduleHandler *schedule.Handler
+	StreamHandler    *stream.Handler
+	ScheduleHandler  *schedule.Handler
+	RecordingHandler *recording.Handler
 }
 
 type Server struct {
@@ -49,6 +51,7 @@ func (s *Server) registerRoutes(api huma.API) {
 	group := huma.NewGroup(api, "/api/v1")
 	s.handlers.StreamHandler.RegisterRoutes(group)
 	s.handlers.ScheduleHandler.RegisterRoutes(group)
+	s.handlers.RecordingHandler.RegisterRoutes(group)
 
 }
 

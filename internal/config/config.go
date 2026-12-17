@@ -10,6 +10,7 @@ import (
 type Config struct {
 	Addr         string
 	DatabasePath string
+	StoragePath  string
 	LogLevel     slog.Level
 }
 
@@ -21,6 +22,7 @@ func Load() (Config, error) {
 	return Config{
 		Addr:         env("IRR_ADDR", "localhost:8157"),
 		DatabasePath: env("IRR_DB_PATH", "./data/irr.db"),
+		StoragePath:  env("IRR_DATA_PATH", "./data/"),
 		LogLevel:     logLevel,
 	}, nil
 }
