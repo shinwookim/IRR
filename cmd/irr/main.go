@@ -15,6 +15,7 @@ import (
 	"github.com/shinwookim/irr/internal/database/sqlc"
 	"github.com/shinwookim/irr/internal/recording"
 	"github.com/shinwookim/irr/internal/schedule"
+	"github.com/shinwookim/irr/internal/scheduler"
 	"github.com/shinwookim/irr/internal/server"
 	localstorage "github.com/shinwookim/irr/internal/storage/local"
 	"github.com/shinwookim/irr/internal/stream"
@@ -63,6 +64,14 @@ func run() error {
 	ffmpegRecorder := recording.NewFFMpegRecorder()
 	recordingService := recording.NewService(recordingRepository, streamService, ffmpegRecorder, storage, logger)
 	recordingHandler := recording.NewHandler(recordingService)
+
+	scheduler := scheduler.New(scheduleService, recordingService, 5, 1, logger)
+	go func() {
+		if err := scheduler.Run(ctx); err != nil && !errors.Is(err, context.Canceled) {
+			logger.Error("scheduler stopped", "error", err)
+		}
+	}()
+
 	api := server.New(server.APIHandlers{
 		StreamHandler:    streamHandler,
 		ScheduleHandler:  scheduleHandler,
