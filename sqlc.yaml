@@ -5,6 +5,7 @@ sql:
     queries:
       - internal/database/queries/streams
       - internal/database/queries/schedules
+      - internal/database/queries/recordings
     gen:
       go:
         package: sqlc
